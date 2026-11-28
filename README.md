@@ -1,4 +1,4 @@
-\# pptx-editor-sdk-asp-net-core-demos
+# pptx-editor-sdk-asp-net-core-demos
 
 
 
