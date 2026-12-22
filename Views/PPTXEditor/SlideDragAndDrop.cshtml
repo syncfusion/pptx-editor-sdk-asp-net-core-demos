@@ -1,0 +1,70 @@
+@using Syncfusion.EJ2;
+
+@section PreScripts {
+	<script>
+		ejs.pptxeditor.PptxEditor.Inject(
+			ejs.pptxeditor.Toolbar,
+			ejs.pptxeditor.ThumbnailView,
+			ejs.pptxeditor.Magnification,
+			ejs.pptxeditor.Navigation,
+			ejs.pptxeditor.Print,
+			ejs.pptxeditor.SlideShow,
+			ejs.pptxeditor.Editor
+		);
+	</script>
+}
+
+@section ControlsSection {
+	<div class="control-section">
+		<div class="row">
+			<div class="col-lg-9 col-md-9 col-sm-12">
+				<ejs-pptxeditor id="pptxeditor" documentPath="@ViewBag.DocumentPath"></ejs-pptxeditor>
+			</div>
+			<div class="col-lg-3 col-md-3 col-sm-12 property-section">
+				<div class="property-panel-header">Slide Dragging</div>
+				<div class="content-wrapper"><p>Enable or disable dragging slide thumbnails to reorder slides.</p></div><br />
+				<div class="content-wrapper"><ejs-checkbox id="enableSlideDragAndDrop" label="Enable SlideDragAndDrop" checked="true" change="slideDragChange"></ejs-checkbox></div>
+			</div>
+		</div>
+	</div>
+	<script>
+function getEditor() { return document.getElementById('pptxeditor').ej2_instances[0]; }
+function slideDragChange(args) {
+    var e = getEditor();
+    if (e) { e.enableSlideDragAndDrop = args.checked; }
+}
+	</script>
+}
+
+@section ActionDescription {
+	<div id="action-description">
+		<p>This example demonstrates enabling or disabling slide drag-and-drop through thumbnails to reorder slides in the PPTX Editor.</p>
+	</div>
+}
+
+@section Description {
+	<div id="description">
+<p>This example demonstrates reordering slides by dragging and dropping slide thumbnails in the thumbnail pane. The <code>enableSlideDragAndDrop</code> API can be used to enable or disable this behavior, and changes are applied immediately.</p>
+
+<p><strong>Key Features</strong></p>
+<ul>
+    <li>Reorder slides by dragging slide thumbnails to a new position.</li>
+    <li>Enable or disable drag-and-drop using the <code>enableSlideDragAndDrop</code> API.</li>
+    <li>Apply changes instantly without reloading the presentation.</li>
+    <li>Prevent accidental slide reordering by disabling drag-and-drop.</li>
+</ul>
+<p><strong>Documentation Links</strong></p>
+<ul><li><p style="display: block"><a target="_blank" href="https://help.syncfusion.com/document-processing/powerpoint/pptx-editor/overview">Getting Started</a></p></li></ul>
+	</div>
+}
+
+@section Meta {
+	<meta name="description" content="This example demonstrates how to enable or disable slide drag-and-drop in the PPTX Editor to reorder slides within the presentation." />
+}
+
+@section Title {
+	<title>ASP.NET Core PPTX Editor - Slide Reordering Demo | Syncfusion</title>
+}
+@section Header {
+	<h1 class='sb-sample-text'>ASP.NET Core PPTX Editor - Slide Reordering</h1>
+}

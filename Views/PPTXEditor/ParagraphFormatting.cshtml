@@ -1,0 +1,53 @@
+@using Syncfusion.EJ2;
+
+@section PreScripts {
+	<script>
+		ejs.pptxeditor.PptxEditor.Inject(
+			ejs.pptxeditor.Toolbar,
+			ejs.pptxeditor.ThumbnailView,
+			ejs.pptxeditor.Magnification,
+			ejs.pptxeditor.Navigation,
+			ejs.pptxeditor.Print,
+			ejs.pptxeditor.SlideShow,
+			ejs.pptxeditor.Editor
+		);
+	</script>
+}
+
+@section ControlsSection {
+	<div class="control-section">
+		<ejs-pptxeditor id="pptxeditor" documentPath="@Url.Action("SamplePresentation", new { name = "ParagraphFormatting.pptx" })" enableEditor="true"></ejs-pptxeditor>
+	</div>
+}
+
+@section ActionDescription {
+	<div id="action-description">
+		<p>This example demonstrates paragraph formatting options in the PPTX Editor, such as indentation and text alignment.</p>
+	</div>
+}
+
+@section Description {
+<div id="description">
+	<p>
+		This example loads a presentation containing left, center, and right-aligned paragraphs, along with different indentation levels. Select text within a paragraph and use the <strong>Home</strong> tab formatting options to modify its alignment and indentation.
+	</p>
+	<p><strong>Key Features</strong></p>
+	<ul>
+		<li>Apply left, center and right paragraph alignment.</li>
+		<li>Increase or decrease paragraph indentation while editing the presentation.</li>
+	</ul>
+	<p><strong>Documentation Links</strong></p>
+	<ul><li><p style="display: block"><a target="_blank" href="https://help.syncfusion.com/document-processing/powerpoint/pptx-editor/overview">Getting Started</a></p></li></ul>
+</div>
+}
+
+@section Meta {
+	<meta name="description" content="This example demonstrates paragraph formatting options in the PPTX Editor, such as indentation and text alignment." />
+}
+
+@section Title {
+	<title>ASP.NET Core PPTX Editor - Paragraph Formatting Demo | Syncfusion</title>
+}
+@section Header {
+	<h1 class='sb-sample-text'>ASP.NET Core PPTX Editor - Paragraph Formatting</h1>
+}
