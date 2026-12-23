@@ -21,7 +21,7 @@ The endpoint does not accept a document URL from the browser, forward browser cr
 Setting `documentPath` directly to a different origin still requires that origin to allow the application through CORS. Adding CORS headers to this application cannot change the remote document host's policy. PDF Viewer's standalone sample uses a CORS-enabled CDN; its server-side document-loading mode downloads documents on the server instead.
 
 
-
+<p>Copyright © 2001-2026 Syncfusion®, Inc. Updated on 2026-12-23 at precisely 12:36:26 EST.</p>
 
 
 
