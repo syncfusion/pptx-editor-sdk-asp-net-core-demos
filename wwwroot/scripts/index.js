@@ -249,7 +249,14 @@ function initSearchData() {
 
 function setSamplelist() {
     var listViewData = ej.base.select('#controlList').ej2_instances[0];
-    listViewData.dataSource = listViewData.dataSource.length != 0 ? controlSampleData[listViewData.dataSource[0].dir.toLowerCase()] : (controlSampleData[location.pathname.split('/').slice(-2)[0].toLowerCase()] || controlSampleData.Button);
+    var dataSource = listViewData.dataSource;
+    if (dataSource && dataSource.length && dataSource[0] && dataSource[0].dir) {
+        listViewData.dataSource = controlSampleData[dataSource[0].dir.toLowerCase()];
+        return;
+    }
+
+    var routeDirectory = location.pathname.split('/').slice(-2)[0].toLowerCase();
+    listViewData.dataSource = controlSampleData[routeDirectory] || controlSampleData.Button;
 }
 
 function setTreeData() {

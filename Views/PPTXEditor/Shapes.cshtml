@@ -1,0 +1,53 @@
+@using Syncfusion.EJ2;
+
+@section PreScripts {
+	<script>
+		ejs.pptxeditor.PptxEditor.Inject(
+			ejs.pptxeditor.Toolbar,
+			ejs.pptxeditor.ThumbnailView,
+			ejs.pptxeditor.Magnification,
+			ejs.pptxeditor.Navigation,
+			ejs.pptxeditor.Print,
+			ejs.pptxeditor.SlideShow,
+			ejs.pptxeditor.Editor
+		);
+	</script>
+}
+
+@section ControlsSection {
+	<div class="control-section">
+		<ejs-pptxeditor id="pptxeditor" documentPath="@Url.Action("SamplePresentation", new { name = "Shapes.pptx" })" enableEditor="true"></ejs-pptxeditor>
+	</div>
+}
+
+@section ActionDescription {
+	<div id="action-description">
+		<p>This example demonstrates how to select, move, resize, and delete shapes such as rectangles and rounded rectangles in the PPTX Editor.</p>
+	</div>
+}
+
+@section Description {
+	<div id="description">
+<p>This example loads a PowerPoint presentation with shape elements so that you can select, edit, move, resize, and format shapes directly in the browser. Use the Insert or Home tab to add preset shapes or text boxes to the active slide.</p>
+<p><strong>Key Features</strong></p>
+<ul>
+<li>Select shapes and edit the text contained within the slide.</li>
+<li>Move and resize existing shapes on the slide.</li>
+<li>Insert preset shapes and text boxes from the ribbon Shapes gallery.</li>
+<li>Copy, paste, and delete shapes using standard editing controls and keyboard shortcuts.</li>
+</ul>
+<p><strong>Documentation Links</strong></p>
+<ul><li><p style="display: block"><a target="_blank" href="https://help.syncfusion.com/document-processing/powerpoint/pptx-editor/overview">Getting Started</a></p></li></ul>
+	</div>
+}
+
+@section Meta {
+	<meta name="description" content="This example demonstrates how to select, move, resize, and delete shapes such as rectangles and rounded rectangles in the PPTX Editor." />
+}
+
+@section Title {
+	<title>ASP.NET Core PPTX Editor - Shapes Demo | Syncfusion</title>
+}
+@section Header {
+	<h1 class='sb-sample-text'>ASP.NET Core PPTX Editor - Shapes</h1>
+}

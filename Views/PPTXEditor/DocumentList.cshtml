@@ -1,0 +1,264 @@
+@using Syncfusion.EJ2;
+
+@section PreScripts {
+	<script>
+		ejs.pptxeditor.PptxEditor.Inject(
+			ejs.pptxeditor.Toolbar,
+			ejs.pptxeditor.ThumbnailView,
+			ejs.pptxeditor.Magnification,
+			ejs.pptxeditor.Navigation,
+			ejs.pptxeditor.Print,
+			ejs.pptxeditor.SlideShow,
+			ejs.pptxeditor.Editor
+		);
+		var presentationEditor = null;
+		function setLoadStatus(value) {
+			document.getElementById('presentation-load-status').textContent = value;
+		}
+		function openPresentation(fileName, documentPath, isEdit) {
+			closePresentation();
+			document.getElementById('dialog-title').textContent = fileName;
+			document.getElementById('presentation-mode').textContent = isEdit ? 'Edit mode' : 'View-only mode';
+			setLoadStatus('Loading presentation...');
+			document.getElementById('presentation-dialog').style.display = 'flex';
+			document.getElementById('presentation-editor').innerHTML = '<div id="editor"></div>';
+			presentationEditor = new ejs.pptxeditor.PptxEditor({
+				documentPath: documentPath,
+				enableEditor: isEdit,
+				documentLoad: function () { setLoadStatus(''); },
+				loadFailed: function (args) { setLoadStatus('Unable to load presentation (' + args.code + ').'); }
+			});
+			presentationEditor.appendTo('#editor');
+		}
+		function closePresentation() {
+			if (presentationEditor) {
+				presentationEditor.destroy();
+				presentationEditor = null;
+			}
+			document.getElementById('presentation-editor').innerHTML = '';
+			document.getElementById('presentation-dialog').style.display = 'none';
+		}
+	</script>
+}
+
+@section ControlsSection {
+	@{
+		var presentations = new[]
+		{
+			new { FileName = "Sample.pptx", Document = Url.Action("SamplePresentation", new { name = "Sample.pptx" }), Author = "Syncfusion" },
+			new { FileName = "ParagraphFormatting.pptx", Document = Url.Action("SamplePresentation", new { name = "ParagraphFormatting.pptx" }), Author = "Syncfusion" },
+			new { FileName = "Shapes.pptx", Document = Url.Action("SamplePresentation", new { name = "Shapes.pptx" }), Author = "Syncfusion" }
+		};
+	}
+	<div class="control-section pptx-document-list">
+		<div class="content-wrapper">
+			<div class="document-list-grid">
+				<table class="document-list-table" aria-label="Available PowerPoint presentations">
+					<thead>
+						<tr>
+							<th scope="col">File Name</th>
+							<th scope="col">Author</th>
+							<th scope="col">Actions</th>
+						</tr>
+					</thead>
+					<tbody>
+						@foreach (var presentation in presentations)
+						{
+							<tr>
+								<td><span class="document-list-file"><span class="document-list-file-icon" aria-hidden="true">@await Html.PartialAsync("_PptxFileIcon")</span><span class="document-list-file-name">@presentation.FileName</span></span></td>
+								<td>@presentation.Author</td>
+								<td class="document-list-actions">
+									<button type="button" class="e-btn e-flat document-list-action" title="View" aria-label="View @presentation.FileName" onclick="openPresentation('@presentation.FileName', '@presentation.Document', false)">
+										<span class="e-icons e-eye document-list-action-icon" aria-hidden="true"></span>
+									</button>
+									<button type="button" class="e-btn e-flat document-list-action" title="Edit" aria-label="Edit @presentation.FileName" onclick="openPresentation('@presentation.FileName', '@presentation.Document', true)">
+										<span class="e-icons e-edit document-list-action-icon" aria-hidden="true"></span>
+									</button>
+								</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		</div>
+		<div id="presentation-dialog" class="presentation-dialog-overlay" style="display:none;">
+			<div class="presentation-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+				<div class="presentation-dialog-header">
+					<div>
+						<h2 id="dialog-title"></h2>
+						<span id="presentation-mode" class="presentation-mode"></span>
+					</div>
+					<button type="button" class="e-btn e-flat" aria-label="Close presentation" onclick="closePresentation()">Close</button>
+				</div>
+				<div id="presentation-load-status" class="presentation-load-status" role="status" aria-live="polite"></div>
+				<div id="presentation-editor" class="presentation-editor"></div>
+			</div>
+		</div>
+	</div>
+	<style>
+		.pptx-document-list .document-list-grid {
+			overflow-x: auto;
+		}
+		.pptx-document-list .document-list-table {
+			width: 100%;
+			border-collapse: collapse;
+			border: 1px solid #d7d7d7;
+			table-layout: fixed;
+		}
+		.pptx-document-list .document-list-table th,
+		.pptx-document-list .document-list-table td {
+			padding: 12px 10px;
+			border-bottom: 1px solid #d7d7d7;
+			text-align: left;
+			overflow-wrap: anywhere;
+		}
+		.pptx-document-list .document-list-table th {
+			font-weight: 600;
+		}
+		.pptx-document-list .document-list-table th:last-child,
+		.pptx-document-list .document-list-table td:last-child {
+			width: 33.33%;
+			text-align: center;
+		}
+		.pptx-document-list .document-list-table th:first-child,
+		.pptx-document-list .document-list-table th:nth-child(2),
+		.pptx-document-list .document-list-table td:first-child,
+		.pptx-document-list .document-list-table td:nth-child(2) {
+			width: 33.33%;
+		}
+		.pptx-document-list .document-list-table tbody tr:hover {
+			background-color: rgba(0, 0, 0, 0.04);
+		}
+		.pptx-document-list .document-list-file {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+		}
+		.pptx-document-list .document-list-file-icon {
+			display: inline-flex;
+			flex-shrink: 0;
+		}
+		.pptx-document-list .document-list-file svg {
+			width: 30px;
+			height: 31px;
+			flex-shrink: 0;
+		}
+		.pptx-document-list .document-list-action {
+			width: 28px;
+			height: 28px;
+			min-width: 28px;
+			min-height: 28px;
+			margin: 0 4px;
+			padding: 4px;
+			border: 1px solid transparent;
+			border-radius: 4px;
+			background: transparent;
+			color: #7a8a99;
+			cursor: pointer;
+		}
+		.pptx-document-list .document-list-action:hover {
+			border-color: #ccc;
+			background-color: #f5f5f5;
+		}
+		.pptx-document-list .document-list-action:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 2px;
+		}
+		.pptx-document-list .document-list-action-icon {
+			font-size: 16px;
+			line-height: 1;
+		}
+		.presentation-dialog-overlay {
+			position: fixed;
+			inset: 0;
+			z-index: 1000;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: clamp(16px, 4vh, 40px) clamp(16px, 4vw, 48px);
+			box-sizing: border-box;
+			overflow: auto;
+			background: rgba(0, 0, 0, 0.45);
+		}
+		.presentation-dialog {
+			display: flex;
+			flex-direction: column;
+			width: 100%;
+			max-width: 1280px;
+			height: 100%;
+			min-height: 0;
+			max-height: 100%;
+			padding: 16px;
+			border: 1px solid #d7d7d7;
+			border-radius: 4px;
+			background: #fff;
+			box-sizing: border-box;
+		}
+		.presentation-dialog-header {
+			display: flex;
+			flex-shrink: 0;
+			align-items: flex-start;
+			justify-content: space-between;
+			gap: 16px;
+			margin-bottom: 12px;
+		}
+		.presentation-dialog-header h2 {
+			margin: 0;
+			font-size: 18px;
+			font-weight: 600;
+		}
+		.presentation-mode {
+			display: inline-block;
+			margin-top: 4px;
+			color: #5f6b75;
+			font-size: 13px;
+		}
+		.presentation-load-status {
+			flex-shrink: 0;
+			padding: 8px 0;
+		}
+		.presentation-editor {
+			flex: 1 1 0;
+			width: 100%;
+			min-height: 0;
+		}
+		@@media (max-width: 600px) {
+			.pptx-document-list .document-list-table {
+				min-width: 520px;
+			}
+			.presentation-dialog {
+				padding: 10px;
+			}
+		}
+		</style>
+}
+
+@section ActionDescription {
+	<div id="action-description">
+		<p>This demonstration showcases the process of presenting a list of PowerPoint presentations in a grid layout and accessing the presentation for viewing or editing through the PPTX Editor within a dialog box.</p>
+	</div>
+}
+
+@section Description {
+	<div id="description">
+<p>Select the eye icon to open a presentation without editing capabilities, or the edit icon to open it with editing enabled. Selecting another document starts a fresh editor instance with the requested mode and presentation.</p>
+<p><strong>Key Features</strong></p>
+<ul>
+<li>Display available presentations in a document list.</li>
+<li>Open any presentation in view-only mode using the View icon.</li>
+<li>Open any presentation with editing capabilities enabled using the Edit icon.</li>
+<li>Switch between presentations and modes using the list actions.</li>
+</ul>
+	</div>
+}
+
+@section Meta {
+	<meta name="description" content="This demonstration showcases the process of presenting a list of PowerPoint presentations in a grid layout and accessing the presentation for viewing or editing through the PPTX Editor within a dialog box." />
+}
+
+@section Title {
+	<title>ASP.NET Core PPTX Editor - Document List Demo | Syncfusion</title>
+}
+@section Header {
+	<h1 class='sb-sample-text'>ASP.NET Core PPTX Editor - Document List</h1>
+}

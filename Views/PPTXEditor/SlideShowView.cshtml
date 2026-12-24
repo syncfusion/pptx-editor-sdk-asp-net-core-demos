@@ -1,0 +1,84 @@
+@using Syncfusion.EJ2;
+
+@section PreScripts {
+	<script>
+		ejs.pptxeditor.PptxEditor.Inject(
+			ejs.pptxeditor.Toolbar,
+			ejs.pptxeditor.ThumbnailView,
+			ejs.pptxeditor.Magnification,
+			ejs.pptxeditor.Navigation,
+			ejs.pptxeditor.Print,
+			ejs.pptxeditor.SlideShow,
+			ejs.pptxeditor.Editor
+		);
+		function startView() {
+    var host = document.getElementById('viewHost');
+    var editor = document.getElementById('pptxeditor').ej2_instances[0];
+    if (!editor || !host) { return; }
+    var proto = Element.prototype;
+    var requestFullscreen = proto.requestFullscreen;
+    var webkitRequestFullscreen = proto.webkitRequestFullscreen;
+    proto.requestFullscreen = function () { return Promise.resolve(); };
+    proto.webkitRequestFullscreen = undefined;
+    try {
+        editor.startSlideShowFromBeginning();
+    } finally {
+        proto.requestFullscreen = requestFullscreen;
+        proto.webkitRequestFullscreen = webkitRequestFullscreen;
+    }
+    var overlay = document.body.querySelector(':scope > .ej2-pptx-slideshow');
+    if (overlay) {
+        host.appendChild(overlay);
+        window.dispatchEvent(new Event('resize'));
+    }
+}
+	</script>
+}
+
+@section ControlsSection {
+	<style>
+#viewHost { position: relative; height: 600px; overflow: hidden; }
+#viewHost .ej2-pptx-slideshow { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; }
+	</style>
+	<div class="control-section">
+		<div id="viewHost">
+			<ejs-pptxeditor id="pptxeditor" height="100%"
+							documentPath="@ViewBag.DocumentPath"
+							documentLoad="startView">
+			</ejs-pptxeditor>
+		</div>
+	</div>
+}
+
+@section ActionDescription {
+	<div id="action-description">
+		<p>This example demonstrates how to run the slide show inside the presentation area, without occupying the entire browser window.</p>
+	</div>
+}
+
+@section Description {
+	<div id="description">
+<p>This sample demonstrates launching the <strong>SlideShow View</strong> within the presentation area. When opened, the presentation loads automatically and starts the slide show from the first slide while preserving the existing sample layout.</p>
+<p><strong>Key Features</strong></p>
+<ul>
+<li>Launch Slide Show from the <strong>View</strong> section.</li>
+<li>Hosted inside the presentation area instead of the full browser window.</li>
+<li>Existing sample layout remains visible.</li>
+<li>Responsive rendering adapts to the available presentation area size..</li>
+<li>Start the slide show programmatically usinge <code>startSlideShowFromBeginning()</code>.</li>
+</ul>
+<p><strong>Documentation Links</strong></p>
+<ul><li><p style="display: block"><a target="_blank" href="https://help.syncfusion.com/document-processing/powerpoint/pptx-editor/overview">Getting Started</a></p></li></ul>
+	</div>
+}
+
+@section Meta {
+	<meta name="description" content="This example demonstrates how to run the slide show inside the presentation area, without occupying the entire browser window." />
+}
+
+@section Title {
+	<title>ASP.NET Core PPTX Editor - SlideShow View Demo | Syncfusion</title>
+}
+@section Header {
+	<h1 class='sb-sample-text'>ASP.NET Core PPTX Editor - SlideShow View</h1>
+}

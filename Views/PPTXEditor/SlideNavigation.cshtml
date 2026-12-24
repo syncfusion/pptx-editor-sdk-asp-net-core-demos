@@ -1,0 +1,201 @@
+@using Syncfusion.EJ2;
+
+@section PreScripts {
+	<script>
+		ejs.pptxeditor.PptxEditor.Inject(
+			ejs.pptxeditor.Toolbar,
+			ejs.pptxeditor.ThumbnailView,
+			ejs.pptxeditor.Magnification,
+			ejs.pptxeditor.Navigation,
+			ejs.pptxeditor.Print,
+			ejs.pptxeditor.SlideShow,
+			ejs.pptxeditor.Editor
+		);
+	</script>
+}
+
+@section ControlsSection {
+	<style>
+		.slide-nav-panel .e-icons.e-first-page:before {
+			content: "\e833";
+		}
+		.slide-nav-panel .e-icons.e-chevron-left:before {
+			content: "\e765";
+		}
+		.slide-nav-panel .e-icons.e-chevron-right:before {
+			content: "\e748";
+		}
+		.slide-nav-panel .e-icons.e-last-page:before {
+			content: "\e818";
+		}
+		.slide-nav-panel button:disabled .e-icons {
+			color: #adb5bd;
+		}
+	</style>
+	<div class="control-section">
+		<div class="row">
+			<div class="col-lg-9 col-md-9 col-sm-12">
+				<ejs-pptxeditor id="pptxeditor"
+								documentPath="@ViewBag.DocumentPath"
+								documentLoad="sync"
+								slideChange="sync">
+				</ejs-pptxeditor>
+			</div>
+			<div class="col-lg-3 col-md-3 col-sm-12 property-section">
+				<div class="property-panel-header">Slide Navigation</div>
+				<div class="slide-nav-panel" style="display:flex;align-items:center;gap:8px;padding-top:10px;">
+					<span style="display:inline-block;width:1px;height:24px;background-color:#e5e7eb;flex-shrink:0;" aria-hidden="true"></span>
+					<button type="button" id="firstSlideBtn" aria-label="First slide" title="First slide"
+							style="width:28px;height:28px;padding:0;border:none;background-color:transparent;color:#495057;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;outline:none;font-size:14px;cursor:pointer;">
+						<span class="e-icons e-first-page"></span>
+					</button>
+					<button type="button" id="prevSlideBtn" aria-label="Previous slide" title="Previous slide"
+							style="width:28px;height:28px;padding:0;border:none;background-color:transparent;color:#495057;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;outline:none;font-size:14px;cursor:pointer;">
+						<span class="e-icons e-chevron-left"></span>
+					</button>
+					<button type="button" id="nextSlideBtn" aria-label="Next slide" title="Next slide"
+							style="width:28px;height:28px;padding:0;border:none;background-color:transparent;color:#495057;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;outline:none;font-size:14px;cursor:pointer;">
+						<span class="e-icons e-chevron-right"></span>
+					</button>
+					<button type="button" id="lastSlideBtn" aria-label="Last slide" title="Last slide"
+							style="width:28px;height:28px;padding:0;border:none;background-color:transparent;color:#495057;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;outline:none;font-size:14px;cursor:pointer;">
+						<span class="e-icons e-last-page"></span>
+					</button>
+					<span style="display:inline-block;width:1px;height:24px;background-color:#e5e7eb;flex-shrink:0;" aria-hidden="true"></span>
+					<input type="text" id="slideNumberInput" inputmode="numeric" class="e-input" aria-label="Slide number"
+							style="width:40px;height:26px;line-height:24px;text-align:center;border:1px solid #ced4da;border-radius:4px;background-color:#ffffff;color:#212529;font-size:13px;padding:0 2px;box-sizing:border-box;" />
+					<span id="slideTotalLabel" style="font-size:14px;color:#495057;white-space:nowrap;">of 0</span>
+					<span style="display:inline-block;width:1px;height:24px;background-color:#e5e7eb;flex-shrink:0;" aria-hidden="true"></span>
+				</div>
+			</div>
+		</div>
+	</div>
+	<script>
+		var navState = { current: 1, total: 0, inputValue: '1' };
+
+		function sync(args) {
+			var editor = document.getElementById('pptxeditor').ej2_instances[0];
+			if (!editor) { return; }
+			var current = editor.slideIndex + 1;
+			navState.total = editor.slideCount;
+			navState.current = current;
+			navState.inputValue = String(current);
+			document.getElementById('slideNumberInput').value = navState.inputValue;
+			document.getElementById('slideTotalLabel').textContent = 'of ' + navState.total;
+			updateNavButtons();
+		}
+
+		function updateNavButtons() {
+			var atFirst = navState.current <= 1;
+			var atLast = navState.current >= navState.total;
+			var noSlides = navState.total < 1;
+			var ids = ['firstSlideBtn', 'prevSlideBtn', 'nextSlideBtn', 'lastSlideBtn'];
+			document.getElementById('firstSlideBtn').disabled = noSlides || atFirst;
+			document.getElementById('prevSlideBtn').disabled = noSlides || atFirst;
+			document.getElementById('nextSlideBtn').disabled = noSlides || atLast;
+			document.getElementById('lastSlideBtn').disabled = noSlides || atLast;
+			document.getElementById('slideNumberInput').disabled = noSlides;
+			var cursor = 'pointer';
+			document.getElementById('firstSlideBtn').style.cursor = (noSlides || atFirst) ? 'default' : cursor;
+			document.getElementById('prevSlideBtn').style.cursor = (noSlides || atFirst) ? 'default' : cursor;
+			document.getElementById('nextSlideBtn').style.cursor = (noSlides || atLast) ? 'default' : cursor;
+			document.getElementById('lastSlideBtn').style.cursor = (noSlides || atLast) ? 'default' : cursor;
+		}
+
+		function goTo(slideNumber) {
+			var editor = document.getElementById('pptxeditor').ej2_instances[0];
+			if (!editor || editor.slideCount < 1 || isNaN(slideNumber)) {
+				sync();
+				return;
+			}
+			var clamped = Math.min(Math.max(Math.trunc(slideNumber), 1), editor.slideCount);
+			editor.goToSlide(clamped - 1);
+			sync();
+		}
+
+		document.addEventListener('DOMContentLoaded', function () {
+			document.getElementById('firstSlideBtn').addEventListener('click', function () { goTo(1); });
+			document.getElementById('prevSlideBtn').addEventListener('click', function () { goTo(navState.current - 1); });
+			document.getElementById('nextSlideBtn').addEventListener('click', function () { goTo(navState.current + 1); });
+			document.getElementById('lastSlideBtn').addEventListener('click', function () { goTo(navState.total); });
+			var input = document.getElementById('slideNumberInput');
+			input.addEventListener('change', function () { navState.inputValue = input.value; });
+			input.addEventListener('keydown', function (e) {
+				if (e.key === 'Enter') { goTo(parseInt(input.value, 10)); }
+			});
+			input.addEventListener('blur', function () { goTo(parseInt(input.value, 10)); });
+		});
+	</script>
+}
+
+@section ActionDescription {
+	<div id="action-description">
+		<p>
+			This example demonstrates how to navigate PowerPoint presentation slides programmatically using navigation controls and direct slide number input.
+		</p>
+	</div>
+}
+
+@section Description {
+	<div id="description">
+		<p>
+			This example demonstrates how to navigate between slides in the PowerPoint presentation using navigation controls or by entering a specific slide number. Use the first, previous, next, and last buttons to move across slides, or type a slide number directly in the input box and press Enter. The current slide position and total slide count update automatically as you move through the presentation. Any entered slide number that exceeds the total count or falls below the first slide will be clamped to the nearest valid slide boundary.
+		</p>
+		<p><strong>Key Features</strong></p>
+		<ul>
+			<li>Initialize slide count and navigation values upon presentation loading through the <code>documentLoad</code> event.</li>
+            <li>Retrieve the total slide count using the <code>slideCount</code> property to set boundaries and display the presentation size.</li>
+            <li>Navigate directly to any slide by passing a zero-based slide index to the <code>goToSlide</code> method.</li>
+            <li>Track the current slide position and update navigation state using the <code>slideIndex</code> property.</li>
+			<li>Detect active slide changes dynamically using the <code>slideChange</code> event to keep navigation controls synchronized.</li>
+		</ul>
+
+		<p><strong>Documentation Links</strong></p>
+		<ul>
+			<li>
+				<p style="display: block">
+					<a target="_blank" href="https://help.syncfusion.com/document-processing/powerpoint/pptx-editor/overview">Getting Started</a>
+				</p>
+			</li>
+		</ul>
+	</div>
+}
+
+@section Meta {
+	<meta name="description"
+			content="Try Syncfusion's ASP.NET Core PPTX Editor Slide Navigation demo. Navigate PowerPoint presentation slides programmatically using navigation controls and direct slide number input." />
+
+	@Html.Raw(@"<script type=""application/ld+json"">
+	{
+		""@context"": ""https://schema.org"",
+		""@type"": ""SoftwareApplication"",
+		""name"": ""ASP.NET Core PPTX Editor Slide Navigation Demo"",
+		""applicationCategory"": ""WebApplication"",
+		""operatingSystem"": ""Any"",
+		""description"": ""Syncfusion's ASP.NET Core PPTX Editor demo for navigating PowerPoint presentation slides using navigation controls and direct slide number input."",
+		""url"": ""https://document.syncfusion.com/demos/pptx-editor/asp-net-core/pptxeditor/slide-navigation"",
+		""publisher"": { ""@type"": ""Organization"", ""name"": ""Syncfusion"", ""url"": ""https://www.syncfusion.com"" }
+	}
+	</script>")
+
+	@Html.Raw(@"<script type=""application/ld+json"">
+	{
+		""@context"": ""https://schema.org"",
+		""@type"": ""BreadcrumbList"",
+		""itemListElement"": [
+		{ ""@type"": ""ListItem"", ""position"": 1, ""name"": ""Document Solutions"", ""item"": ""https://document.syncfusion.com/"" },
+		{ ""@type"": ""ListItem"", ""position"": 2, ""name"": ""PPTX Editor"", ""item"": ""https://document.syncfusion.com/demos/pptx-editor/"" },
+		{ ""@type"": ""ListItem"", ""position"": 3, ""name"": ""ASP.NET Core"", ""item"": ""https://document.syncfusion.com/demos/pptx-editor/asp-net-core/"" },
+		{ ""@type"": ""ListItem"", ""position"": 4, ""name"": ""PPTXEditor"", ""item"": ""https://document.syncfusion.com/demos/pptx-editor/asp-net-core/pptxeditor/"" },
+		{ ""@type"": ""ListItem"", ""position"": 5, ""name"": ""Slide Navigation"", ""item"": ""https://document.syncfusion.com/demos/pptx-editor/asp-net-core/pptxeditor/slide-navigation"" }
+		]
+	}
+	</script>")
+}
+
+@section Title {
+	<title>ASP.NET Core PPTX Editor - Slide Navigation Demo | Syncfusion</title>
+}
+@section Header {
+	<h1 class='sb-sample-text'>ASP.NET Core PPTX Editor - Slide Navigation</h1>
+}

@@ -1,0 +1,84 @@
+@using Syncfusion.EJ2;
+
+@section PreScripts {
+	<script>
+		ejs.pptxeditor.PptxEditor.Inject(
+			ejs.pptxeditor.Toolbar,
+			ejs.pptxeditor.ThumbnailView,
+			ejs.pptxeditor.Magnification,
+			ejs.pptxeditor.Navigation,
+			ejs.pptxeditor.Print,
+			ejs.pptxeditor.SlideShow,
+			ejs.pptxeditor.Editor
+		);
+		function startView() {
+    var host = document.getElementById('viewHost');
+    var editor = document.getElementById('pptxeditor').ej2_instances[0];
+    if (!editor || !host) { return; }
+    var proto = Element.prototype;
+    var requestFullscreen = proto.requestFullscreen;
+    var webkitRequestFullscreen = proto.webkitRequestFullscreen;
+    proto.requestFullscreen = function () { return Promise.resolve(); };
+    proto.webkitRequestFullscreen = undefined;
+    try {
+        editor.startPresenterView();
+    } finally {
+        proto.requestFullscreen = requestFullscreen;
+        proto.webkitRequestFullscreen = webkitRequestFullscreen;
+    }
+    var overlay = document.body.querySelector(':scope > .ej2-pptx-slideshow');
+    if (overlay) {
+        host.appendChild(overlay);
+        window.dispatchEvent(new Event('resize'));
+    }
+}
+	</script>
+}
+
+@section ControlsSection {
+	<style>
+#viewHost { position: relative; height: 600px; overflow: hidden; }
+#viewHost .ej2-pptx-slideshow { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; }
+	</style>
+	<div class="control-section">
+		<div id="viewHost">
+			<ejs-pptxeditor id="pptxeditor" height="100%"
+							documentPath="@ViewBag.DocumentPath"
+							documentLoad="startView">
+			</ejs-pptxeditor>
+		</div>
+	</div>
+}
+
+@section ActionDescription {
+	<div id="action-description">
+		<p>This example demonstrates how to open the presenter view inside the presentation area, without occupying the entire browser window.</p>
+	</div>
+}
+
+@section Description {
+	<div id="description">
+<p>This sample demonstrates launching the <strong>Presenter View</strong> within the presentation area. Presenter View is hosted inside the sample, allowing presentation delivery while keeping the existing sample layout visible.</p>
+<p><strong>Key Features</strong></p>
+<ul>
+<li>Launch Presenter View from the <strong>View</strong> section.</li>
+<li>Hosted inside the presentation area instead of the full browser window.</li>
+<li>Existing sample layout remains visible.</li>
+<li>Responsive rendering adapts to the available presentation area size.</li>
+<li>Start presenter mode programmatically using <code>startPresenterView()</code>.</li>
+</ul>
+<p><strong>Documentation Links</strong></p>
+<ul><li><p style="display: block"><a target="_blank" href="https://help.syncfusion.com/document-processing/powerpoint/pptx-editor/overview">Getting Started</a></p></li></ul>
+	</div>
+}
+
+@section Meta {
+	<meta name="description" content="This example demonstrates how to open the presenter view inside the presentation area, without occupying the entire browser window." />
+}
+
+@section Title {
+	<title>ASP.NET Core PPTX Editor - Presenter View Demo | Syncfusion</title>
+}
+@section Header {
+	<h1 class='sb-sample-text'>ASP.NET Core PPTX Editor - Presenter View</h1>
+}

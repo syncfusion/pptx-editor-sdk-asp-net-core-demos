@@ -1,0 +1,83 @@
+@using Syncfusion.EJ2;
+
+@section PreScripts {
+	<script>
+		ejs.pptxeditor.PptxEditor.Inject(
+			ejs.pptxeditor.Toolbar,
+			ejs.pptxeditor.ThumbnailView,
+			ejs.pptxeditor.Magnification,
+			ejs.pptxeditor.Navigation,
+			ejs.pptxeditor.Print,
+			ejs.pptxeditor.SlideShow,
+			ejs.pptxeditor.Editor
+		);
+	</script>
+}
+
+@section ControlsSection {
+	<div class="control-section">
+		<div class="row">
+			<div class="col-lg-9 col-md-9 col-sm-12">
+				<ejs-pptxeditor id="pptxeditor" documentPath="@ViewBag.DocumentPath"></ejs-pptxeditor>
+			</div>
+			<div class="col-lg-3 col-md-3 col-sm-12 property-section">
+				<div class="property-panel-header">Customize Ribbon</div>
+				<div class="content-wrapper"><ejs-checkbox id="showHomeTab" label="Show/Hide Home Tab" checked="true" change="homeTabChange"></ejs-checkbox></div><br />
+				<div class="content-wrapper"><ejs-checkbox id="showClipboard" label="Show/Hide Clipboard Group" checked="true" change="clipboardGroupChange"></ejs-checkbox></div><br />
+				<div class="content-wrapper"><ejs-checkbox id="showBold" label="Show/Hide Bold Item" checked="true" change="boldItemChange"></ejs-checkbox></div><br />
+				<div class="content-wrapper"><ejs-checkbox id="enableCopy" label="Enable/Disable Copy Item" checked="true" change="copyItemChange"></ejs-checkbox></div><br />
+			</div>
+		</div>
+	</div>
+	<script>
+function getEditor() { return document.getElementById('pptxeditor').ej2_instances[0]; }
+function homeTabChange(args) { var e = getEditor(); if (!e) { return; } if (args.checked) { e.showRibbonTab(ej.pptxeditor.RibbonTabId.Home); } else { e.hideRibbonTab(ej.pptxeditor.RibbonTabId.Home); } }
+function clipboardGroupChange(args) { var e = getEditor(); if (!e) { return; } if (args.checked) { e.showRibbonGroup(ej.pptxeditor.RibbonGroupId.Clipboard); } else { e.hideRibbonGroup(ej.pptxeditor.RibbonGroupId.Clipboard); } }
+function boldItemChange(args) { var e = getEditor(); if (!e) { return; } if (args.checked) { e.showRibbonItem(ej.pptxeditor.RibbonItemId.FontBold); } else { e.hideRibbonItem(ej.pptxeditor.RibbonItemId.FontBold); } }
+function copyItemChange(args) { var e = getEditor(); if (!e) { return; } if (args.checked) { e.enableRibbonItem(ej.pptxeditor.RibbonItemId.Copy); } else { e.disableRibbonItem(ej.pptxeditor.RibbonItemId.Copy); } }
+	</script>
+}
+
+@section ActionDescription {
+	<div id="action-description">
+<p>This example shows how to customize the PPTX Editor's Ribbon UI by showing or hiding tabs, groups, and items, and enabling or disabling items.</p>
+</div>
+}
+
+@section Description {
+<div id="description">
+	<p>The PowerPoint-style Ribbon UI in the PPTX Editor provides a high level of customization, allowing you to adapt the built-in tabs, groups, and commands to fit your application's unique requirements. This example demonstrates how to customize the ribbon in the PPTX Editor by showing or hiding tabs, groups, and items, and enabling or disabling items.</p>
+	<p><strong>Key Features</strong></p>
+	<p>The PPTX Editor Ribbon UI allows you to:</p>
+	<ul>
+		<li>Personalize built-in tabs, groups, and items.</li>
+		<li>Show or hide existing ribbon tabs such as the Home tab.</li>
+		<li>Show or hide existing groups such as Clipboard group in the Home tab.</li>
+		<li>Show or hide specific items such as the Bold item in the Home tab.</li>
+		<li>Enable or disable specific items such as the Copy item in the Home tab.</li>
+	</ul>
+	<p><strong>Documentation Links</strong></p>
+	<ul>
+		<li>
+			<p style="display: block"><a target="_blank" href="https://help.syncfusion.com/document-processing/powerpoint/pptx-editor/overview">Getting Started</a></p>
+		</li>
+		<li>
+			<p style="display: block">
+				<a target="_blank" href="https://help.syncfusion.com/document-processing/powerpoint/pptx-editor/asp-net-core/customize-ribbon">Ribbon Customization</a>
+			</p>
+		</li>
+	</ul>
+		
+</div>
+}
+
+@section Meta {
+	<meta name="description" content="Try Syncfusion's ASP.NET Core PPTX Editor Ribbon Customization demo. Show or hide ribbon tabs and groups, and enable or disable items." />
+}
+
+@section Title {
+	<title>ASP.NET Core PPTX Editor - Ribbon Customization Demo | Syncfusion</title>
+}
+@section Header {
+	<h1 class='sb-sample-text'>ASP.NET Core PPTX Editor - Ribbon Customization</h1>
+}
